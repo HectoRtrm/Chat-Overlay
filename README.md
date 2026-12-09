@@ -1,2 +1,4 @@
 # Kick-chat-overlay
-Kick kulanıcı adınızı girdiniz zaman otomatik olarak chatinizdeki insanların chat yazdığı mesajlar otomatik overlay şeklinde ana ekranınıza düşer
+ yayın yaparken oyunun üstünde şeffaf chat gösteriyor tıklamalar oyuna geçiyor. bunu c# ile degil electron ile yaptım JavaScript, Electron
+
+
