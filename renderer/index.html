@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://files.kick.com https://static-cdn.jtvnw.net https://yt3.ggpht.com https://*.ggpht.com https://*.googleusercontent.com https://www.gstatic.com https://cdn.7tv.app https://cdn.betterttv.net https://cdn.frankerfacez.com data:; style-src 'self'">
+  <title>Chat Overlay</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="panel" hidden>
+    <div id="drag" data-i18n="drag"></div>
+    <div class="chan"><img class="plat" src="icons/kick.svg" alt="Kick"><input id="ch-kick" data-i18n-ph="ph.kick" autocomplete="off"></div>
+    <div class="chan"><img class="plat" src="icons/twitch.svg" alt="Twitch"><input id="ch-twitch" data-i18n-ph="ph.twitch" autocomplete="off"></div>
+    <div class="chan"><img class="plat" src="icons/youtube.svg" alt="YouTube"><input id="ch-youtube" data-i18n-ph="ph.youtube" autocomplete="off"></div>
+    <div class="chan"><img class="plat" src="icons/x.svg" alt="X"><input id="ch-x" data-i18n-ph="ph.x" autocomplete="off"></div>
+    <button id="connectBtn" data-i18n="connect"></button>
+    <div class="hint" data-i18n="hint.channels"></div>
+
+    <details open>
+      <summary data-i18n="sec.look"></summary>
+      <label><span data-i18n="lbl.fontSize"></span> <input id="fontSize" type="range" min="12" max="32"><output></output></label>
+      <label><span data-i18n="lbl.opacity"></span> <input id="opacity" type="range" min="30" max="100"><output></output></label>
+      <label><span data-i18n="lbl.fade"></span> <input id="fadeSeconds" type="range" min="0" max="60"><output></output></label>
+      <label><span data-i18n="lbl.width"></span> <input id="width" type="range" min="240" max="900"><output></output></label>
+      <label><span data-i18n="lbl.height"></span> <input id="height" type="range" min="160" max="1000"><output></output></label>
+      <label class="check"><input id="showPlatformIcon" type="checkbox"> <span data-i18n="chk.platformIcon"></span></label>
+      <label class="check"><input id="show3pEmotes" type="checkbox"> <span data-i18n="chk.emotes3p"></span></label>
+      <label class="check"><input id="showAlerts" type="checkbox"> <span data-i18n="chk.alerts"></span></label>
+      <label class="check"><input id="openAtLogin" type="checkbox"> <span data-i18n="chk.openAtLogin"></span></label>
+    </details>
+
+    <details>
+      <summary data-i18n="sec.filters"></summary>
+      <label class="check"><input id="hideCommands" type="checkbox"> <span data-i18n="chk.hideCommands"></span></label>
+      <label class="check"><input id="hideBots" type="checkbox"> <span data-i18n="chk.hideBots"></span></label>
+      <div class="field"><span data-i18n="lbl.blockedWords"></span><input id="blockedWords" autocomplete="off"></div>
+      <div class="field"><span data-i18n="lbl.blockedUsers"></span><input id="blockedUsers" autocomplete="off"></div>
+      <div class="field"><span data-i18n="lbl.highlightWords"></span><input id="highlightWords" autocomplete="off"></div>
+    </details>
+
+    <details>
+      <summary data-i18n="sec.tts"></summary>
+      <div class="field"><span data-i18n="tts.mode"></span>
+        <select id="ttsMode">
+          <option value="off" data-i18n="tts.off"></option>
+          <option value="all" data-i18n="tts.all"></option>
+          <option value="highlight" data-i18n="tts.highlight"></option>
+          <option value="alerts" data-i18n="tts.alerts"></option>
+        </select>
+      </div>
+      <label><span data-i18n="lbl.ttsVolume"></span> <input id="ttsVolume" type="range" min="0" max="100"><output></output></label>
+      <label><span data-i18n="lbl.ttsRate"></span> <input id="ttsRate" type="range" min="50" max="200"><output></output></label>
+    </details>
+
+    <details>
+      <summary data-i18n="sec.profiles"></summary>
+      <div class="row"><select id="profileSelect"></select><button id="profileDelete" class="quiet" data-i18n="prof.delete"></button></div>
+      <div class="row"><input id="profileName" data-i18n-ph="ph.profileName" maxlength="30" autocomplete="off"><button id="profileSave" data-i18n="prof.save"></button></div>
+      <div class="hint" data-i18n="hint.profiles"></div>
+    </details>
+
+    <details>
+      <summary data-i18n="sec.obs"></summary>
+      <label class="check"><input id="obsEnabled" type="checkbox"> <span data-i18n="chk.obs"></span></label>
+      <div class="field"><span data-i18n="lbl.obsPort"></span><input id="obsPort" type="number" min="1024" max="65535"></div>
+      <div class="hint" data-i18n="hint.obs"></div>
+      <div class="row"><code id="obsUrl"></code><button id="obsCopy" class="quiet" data-i18n="obs.copy"></button></div>
+      <label class="check"><input id="hideFromCapture" type="checkbox"> <span data-i18n="chk.hideCapture"></span></label>
+      <div class="hint" data-i18n="hint.hideCapture"></div>
+    </details>
+
+    <details>
+      <summary data-i18n="sec.lang"></summary>
+      <div class="field"><span data-i18n="lbl.language"></span>
+        <select id="lang"><option value="tr">Türkçe</option><option value="en">English</option></select>
+      </div>
+    </details>
+
+    <button id="quitBtn" class="quiet" data-i18n="quit"></button>
+    <div id="imza"><img src="icons/imza.png" alt="HectoRtrm"></div>
+  </div>
+  <div id="status"></div>
+  <div id="chat"></div>
+  <script src="i18n.js"></script>
+  <script src="obs-bridge.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

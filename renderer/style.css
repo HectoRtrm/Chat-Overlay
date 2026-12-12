@@ -1,0 +1,110 @@
+:root {
+  --fs: 18px;
+  --bg: rgba(10, 10, 10, 0.74);
+  --text: #f5f2e8;
+  --muted: #a8a496;
+  --accent: #ffd400;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden; background: transparent;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--text);
+}
+body { display: flex; flex-direction: column; justify-content: flex-end; padding: 8px; }
+
+#chat { display: flex; flex-direction: column; gap: 4px; justify-content: flex-end; }
+
+.msg {
+  font-size: var(--fs); line-height: 1.35;
+  padding: 5px 10px; border-radius: 8px;
+  background: var(--bg);
+  border-left: 3px solid rgba(255, 212, 0, 0.55);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  word-break: break-word;
+  animation: in 140ms ease-out;
+  transition: opacity 600ms ease;
+}
+.msg.out { opacity: 0; }
+.msg.mention { border-left-color: var(--accent); background: rgba(40, 32, 0, 0.82); box-shadow: 0 0 0 1px rgba(255, 212, 0, 0.45); }
+.msg.mod .name::after, .msg.sub .name::after {
+  font-size: 0.62em; margin-left: 6px; padding: 1px 5px; border-radius: 4px;
+  background: var(--accent); color: #111; font-weight: 700; vertical-align: 0.15em;
+}
+.msg.mod .name::after { content: "mod"; }
+.msg.sub:not(.mod) .name::after { content: "abone"; }
+.name { font-weight: 700; margin-right: 6px; color: var(--accent); }   /* platform renk vermediyse sarı */
+.plat { height: 1em; width: 1em; vertical-align: -0.12em; margin-right: 5px; }
+.msg .plat { height: 1.05em; width: 1.05em; }
+.emote { height: 1.5em; vertical-align: middle; margin: 0 1px; }
+
+@keyframes in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .msg { animation: none; } }
+
+#status {
+  font-size: 14px; color: #f5f2e8; padding: 6px 12px; margin-top: 4px;
+  background: rgba(6, 6, 6, 0.94); border-radius: 8px; border-left: 3px solid var(--accent);
+  text-shadow: 0 1px 2px #000; white-space: pre-line;
+}
+#status:empty { display: none; }
+
+/* Düzenleme paneli */
+#panel {
+  position: absolute; top: 8px; left: 8px; right: 8px; z-index: 5;
+  background: rgba(12, 12, 12, 0.97); border: 1px solid #4a3f00; border-radius: 10px;
+  padding: 10px; font-size: 13px; display: flex; flex-direction: column; gap: 8px;
+  max-height: calc(100% - 16px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: #4a3f00 transparent;
+}
+#panel[hidden] { display: none; }
+#drag {
+  -webkit-app-region: drag; cursor: move; text-align: center;
+  padding: 7px; border-radius: 6px; background: #1f1d14; color: var(--accent);
+}
+.chan { display: flex; align-items: center; gap: 8px; }
+.chan .plat { width: 20px; height: 20px; flex: none; }
+.hint { color: var(--muted); font-size: 12px; }
+input[type="text"], input[type="number"], .chan input, .field input, .row input {
+  flex: 1; min-width: 0; padding: 7px 9px; border-radius: 6px;
+  border: 1px solid #3a3a30; background: #0f0f0f; color: var(--text);
+}
+select, #platform {
+  padding: 7px 6px; border-radius: 6px; border: 1px solid #3a3a30;
+  background: #0f0f0f; color: var(--text);
+}
+button {
+  padding: 7px 12px; border-radius: 6px; border: 0; cursor: pointer;
+  background: var(--accent); color: #111; font-weight: 700;
+}
+button.quiet { background: #25231a; color: var(--text); font-weight: 500; }
+label { display: grid; grid-template-columns: 1fr 120px 34px; align-items: center; gap: 8px; color: var(--muted); }
+label.check { display: flex; gap: 8px; }
+output { text-align: right; color: var(--text); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+#imza { text-align: center; padding-top: 2px; }
+#imza img { height: 34px; opacity: 0.9; }
+
+input[type="range"], input[type="checkbox"] { accent-color: var(--accent); }
+
+/* bölümler */
+details { border-top: 1px solid #2a2a22; padding-top: 6px; display: flex; flex-direction: column; gap: 8px; }
+summary { cursor: pointer; color: var(--accent); font-weight: 700; padding: 2px 0; }
+details[open] > summary { margin-bottom: 4px; }
+.field { display: flex; flex-direction: column; gap: 4px; color: var(--muted); }
+.field input, .field select { width: 100%; }
+.row { display: flex; gap: 8px; align-items: center; }
+.row select, .row input { flex: 1; min-width: 0; }
+code#obsUrl { flex: 1; padding: 7px 9px; border-radius: 6px; background: #0f0f0f; color: var(--text); font-size: 12px; overflow-wrap: anywhere; }
+
+/* bildirimler */
+.msg.alert { border-left-color: #b455ff; background: rgba(36, 14, 56, 0.86); font-weight: 600; }
+.msg.alert .name { color: #e6c9ff; margin-right: 4px; }
+.msg.alert.alert-donation, .msg.alert.alert-bits { border-left-color: #35d07f; background: rgba(8, 42, 26, 0.86); }
+.msg.alert.alert-raid { border-left-color: #ff6a3d; background: rgba(52, 20, 8, 0.86); }
+.msg.hl { border-left-color: var(--accent); background: rgba(40, 32, 0, 0.82); box-shadow: 0 0 0 1px rgba(255, 212, 0, 0.45); }
+.msg.alert .alert-text { display: block; }
+.msg.alert .alert-extra { display: block; font-weight: 400; opacity: 0.9; }
+.emote.zw { margin-left: -1.5em; }
+
+/* obs tarayıcı kaynağı: ayar paneli ve durum yok */
+html.obs #panel, html.obs #status { display: none; }

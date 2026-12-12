@@ -1,0 +1,73 @@
+{
+  "name": "chat-overlay",
+  "version": "0.4.0",
+  "description": "Kick, Twitch, YouTube ve X (Twitter) chat'ini ekranın üstünde şeffaf gösteren overlay",
+  "author": "HectoRtrm",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never",
+    "dist:dir": "electron-builder --win dir --publish never",
+    "postinstall": "node scripts/banner.js post",
+    "kur": "node scripts/kur.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "kicksdk-js": "^0.2.0",
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8",
+    "rcedit": "^4.0.1"
+  },
+  "build": {
+    "appId": "com.chatoverlay.app",
+    "productName": "Chat Overlay",
+    "afterPack": "build/afterPack.js",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "kick.js",
+      "twitch.js",
+      "youtube.js",
+      "x.js",
+      "obs.js",
+      "emotes.js",
+      "renderer/**",
+      "build/tray.png",
+      "build/icon.png",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/kicksdk-js/**"
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
